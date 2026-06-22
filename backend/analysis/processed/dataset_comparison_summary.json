@@ -1,0 +1,562 @@
+{
+  "generated_at": "2026-06-08T18:02:54.297438Z",
+  "assignment_required_format": "query<TAB>count",
+  "assignment_minimum_queries": 100000,
+  "datasets": {
+    "orcas": {
+      "unique_queries": 10405271,
+      "has_native_counts": false,
+      "recommended_for_assignment": false,
+      "primary_use": "Large-scale prefix vocabulary and HLD scale discussion"
+    },
+    "aol": {
+      "unique_queries": 1216654,
+      "has_native_counts": true,
+      "recommended_for_assignment": true,
+      "primary_use": "Query popularity, trending, and count-sorted typeahead demo"
+    }
+  },
+  "recommendation": "Use AOL aggregated counts as the primary assignment dataset. Use ORCAS optionally for scale testing or as a secondary corpus without meaningful popularity ranking unless click data is joined.",
+  "processed_outputs": {
+    "aol_query_counts": "backend/analysis/processed/aol_query_counts.tsv",
+    "aol_top_100k": "backend/analysis/processed/aol_top_100k_query_counts.tsv",
+    "orcas_uniform_counts": "backend/analysis/processed/orcas_uniform_query_counts.tsv",
+    "comparison_json": "backend/analysis/processed/dataset_comparison_summary.json"
+  },
+  "profiles": {
+    "orcas": {
+      "name": "ORCAS Doctrain Queries",
+      "source_path": "/Users/adityabhaskara/Scaler work/HLD/search_typeahead/backend/analysis/raw/ORCAS Doctrain Queries.tsv",
+      "schema": "qid<TAB>query",
+      "file_size_mb": 307.1829605102539,
+      "total_rows": 10405342,
+      "has_native_counts": false,
+      "count_column_meaning": "Column 1 is query ID (qid), not search frequency. Use AOL counts or join ORCAS click logs for popularity.",
+      "cleanliness": {
+        "total_rows": 10405342,
+        "empty_queries": 1,
+        "whitespace_only": 0,
+        "leading_space": 0,
+        "trailing_space": 0,
+        "non_alnum_start": 15008,
+        "contains_digits": 788546,
+        "contains_special_chars": 301074,
+        "non_ascii": 39144,
+        "replacement_char": 0,
+        "duplicate_query_rows": 70,
+        "unique_queries": 10405271,
+        "malformed_rows": 0
+      },
+      "distribution": {
+        "min_length": 1,
+        "max_length": 600,
+        "mean_length": 20.66893934566873,
+        "median_length": 20,
+        "p25_length": 14.0,
+        "p75_length": 26.0,
+        "p90_length": 32.0,
+        "p99_length": 43.0,
+        "mean_words": 3.269019246942508,
+        "median_words": 3,
+        "length_buckets": {
+          "6-10": 1080028,
+          "1-5": 182147,
+          "11-20": 4229750,
+          "21-50": 4892810,
+          "51+": 20606
+        },
+        "word_buckets": {
+          "1 word": 1153936,
+          "2 words": 2437208,
+          "3-4 words": 4739712,
+          "5+ words": 2074485
+        },
+        "top_first_tokens": [
+          [
+            "how",
+            386572
+          ],
+          [
+            "what",
+            359234
+          ],
+          [
+            "the",
+            95578
+          ],
+          [
+            "best",
+            86065
+          ],
+          [
+            "where",
+            45634
+          ],
+          [
+            "is",
+            41431
+          ],
+          [
+            "free",
+            41388
+          ],
+          [
+            "who",
+            38048
+          ],
+          [
+            "when",
+            37872
+          ],
+          [
+            "weather",
+            31505
+          ],
+          [
+            "new",
+            31389
+          ],
+          [
+            "why",
+            28408
+          ],
+          [
+            "define",
+            26827
+          ],
+          [
+            "my",
+            25996
+          ],
+          [
+            "google",
+            25591
+          ],
+          [
+            "us",
+            23154
+          ],
+          [
+            "definition",
+            20485
+          ],
+          [
+            "can",
+            19256
+          ],
+          [
+            "list",
+            18737
+          ],
+          [
+            "american",
+            17908
+          ]
+        ],
+        "prefix_fanout_1": 94,
+        "prefix_fanout_2": 3651,
+        "prefix_fanout_3": 38850,
+        "top_prefixes_3": [
+          [
+            "how",
+            388305
+          ],
+          [
+            "wha",
+            372417
+          ],
+          [
+            "www",
+            144222
+          ],
+          [
+            "the",
+            107264
+          ],
+          [
+            "whe",
+            88047
+          ],
+          [
+            "bes",
+            87235
+          ],
+          [
+            "con",
+            60448
+          ],
+          [
+            "fre",
+            58742
+          ],
+          [
+            "def",
+            53466
+          ],
+          [
+            "sta",
+            52699
+          ]
+        ]
+      },
+      "top_queries": [
+        [
+          "blisard",
+          12854380
+        ],
+        [
+          "megabus houston to dallas",
+          12854379
+        ],
+        [
+          "damaged meaning",
+          12854378
+        ],
+        [
+          "church of scientology david miscavige",
+          12854377
+        ],
+        [
+          "audle",
+          12854376
+        ],
+        [
+          "add a leaf springs",
+          12854375
+        ],
+        [
+          "ornn pro builds",
+          12854374
+        ],
+        [
+          "truth news",
+          12854373
+        ],
+        [
+          "civil service tests",
+          12854372
+        ],
+        [
+          "home psa test",
+          12854371
+        ],
+        [
+          "rose information",
+          12854370
+        ],
+        [
+          "motor yacht for sale",
+          12854369
+        ],
+        [
+          "pacsun coupons",
+          12854368
+        ],
+        [
+          "peoria county illinois",
+          12854367
+        ],
+        [
+          "dealerships that buy cars",
+          12854366
+        ],
+        [
+          "typing techniques",
+          12854365
+        ],
+        [
+          "starbucks in uk",
+          12854364
+        ],
+        [
+          "weather forcast adelaide",
+          12854363
+        ],
+        [
+          "teaching learning methods",
+          12854362
+        ],
+        [
+          "cancer cough vs regular cough",
+          12854361
+        ]
+      ],
+      "notes": [
+        "Microsoft MS MARCO ORCAS dataset; research use only.",
+        "10.4M unique English web queries from Bing (k-anonymized, filtered).",
+        "No native popularity counts in this file.",
+        "Ideal for prefix vocabulary coverage; poor for count-based ranking alone."
+      ]
+    },
+    "aol": {
+      "name": "AOL User Click-Through Collection",
+      "source_path": "/Users/adityabhaskara/Scaler work/HLD/search_typeahead/backend/analysis/raw/AOL-user-ct-collection/user-ct-test-collection-01.txt",
+      "schema": "AnonID<TAB>Query<TAB>QueryTime<TAB>ItemRank<TAB>ClickURL",
+      "file_size_mb": 212.44292545318604,
+      "total_rows": 3558411,
+      "has_native_counts": true,
+      "count_column_meaning": "Counts are derived by aggregating repeated Query values across log events.",
+      "cleanliness": {
+        "total_rows": 3558411,
+        "empty_queries": 0,
+        "whitespace_only": 0,
+        "leading_space": 0,
+        "trailing_space": 0,
+        "non_alnum_start": 106732,
+        "contains_digits": 198058,
+        "contains_special_chars": 17104,
+        "non_ascii": 608,
+        "replacement_char": 0,
+        "duplicate_query_rows": 2341757,
+        "unique_queries": 1216654,
+        "malformed_rows": 0
+      },
+      "distribution": {
+        "min_length": 1,
+        "max_length": 500,
+        "mean_length": 17.46787540843371,
+        "median_length": 16,
+        "p25_length": 11.0,
+        "p75_length": 22.0,
+        "p90_length": 30.0,
+        "p99_length": 51.0,
+        "mean_words": 2.4685698195065156,
+        "median_words": 2,
+        "length_buckets": {
+          "11-20": 1577814,
+          "21-50": 1063345,
+          "6-10": 601545,
+          "1-5": 278849,
+          "51+": 36858
+        },
+        "word_buckets": {
+          "1 word": 1310986,
+          "3-4 words": 967428,
+          "5+ words": 389089,
+          "2 words": 890908
+        },
+        "top_first_tokens": [
+          [
+            "-",
+            99075
+          ],
+          [
+            "google",
+            34718
+          ],
+          [
+            "free",
+            34103
+          ],
+          [
+            "the",
+            28941
+          ],
+          [
+            "http",
+            22929
+          ],
+          [
+            "yahoo",
+            22248
+          ],
+          [
+            "how",
+            17649
+          ],
+          [
+            "ebay",
+            14699
+          ],
+          [
+            "myspace",
+            12915
+          ],
+          [
+            "www",
+            11821
+          ],
+          [
+            "new",
+            11811
+          ],
+          [
+            "my",
+            11174
+          ],
+          [
+            "what",
+            10622
+          ],
+          [
+            "american",
+            10122
+          ],
+          [
+            "myspace.com",
+            9013
+          ],
+          [
+            "mapquest",
+            8868
+          ],
+          [
+            "yahoo.com",
+            8828
+          ],
+          [
+            "pictures",
+            8084
+          ],
+          [
+            "google.com",
+            8024
+          ],
+          [
+            "aol",
+            7345
+          ]
+        ],
+        "prefix_fanout_1": 56,
+        "prefix_fanout_2": 1551,
+        "prefix_fanout_3": 19151,
+        "top_prefixes_3": [
+          [
+            "www",
+            356489
+          ],
+          [
+            "goo",
+            49815
+          ],
+          [
+            "fre",
+            42935
+          ],
+          [
+            "yah",
+            35285
+          ],
+          [
+            "the",
+            34985
+          ],
+          [
+            "mys",
+            27930
+          ],
+          [
+            "htt",
+            26640
+          ],
+          [
+            "map",
+            19858
+          ],
+          [
+            "eba",
+            19282
+          ],
+          [
+            "mar",
+            18864
+          ]
+        ]
+      },
+      "top_queries": [
+        [
+          "-",
+          98991
+        ],
+        [
+          "google",
+          32163
+        ],
+        [
+          "yahoo",
+          13646
+        ],
+        [
+          "ebay",
+          13075
+        ],
+        [
+          "yahoo.com",
+          8743
+        ],
+        [
+          "mapquest",
+          8719
+        ],
+        [
+          "myspace.com",
+          8587
+        ],
+        [
+          "google.com",
+          7985
+        ],
+        [
+          "myspace",
+          6877
+        ],
+        [
+          "www.yahoo.com",
+          4240
+        ],
+        [
+          "internet",
+          4207
+        ],
+        [
+          "www.google.com",
+          3981
+        ],
+        [
+          "www.myspace.com",
+          3034
+        ],
+        [
+          "my space",
+          3008
+        ],
+        [
+          "ebay.com",
+          2978
+        ],
+        [
+          "map quest",
+          2899
+        ],
+        [
+          "http",
+          2840
+        ],
+        [
+          "weather",
+          2676
+        ],
+        [
+          "pogo",
+          2307
+        ],
+        [
+          "american idol",
+          2279
+        ]
+      ],
+      "notes": [
+        "AOL 500k user session subset (Mar-May 2006); non-commercial research only.",
+        "Click-through rows: 1,890,568; query-only rows: 1,667,843.",
+        "Queries are case-normalized and partially cleaned by AOL.",
+        "Contains unfiltered adult/explicit content; handle carefully in demos.",
+        "Best fit for assignment because query+count can be produced directly."
+      ]
+    }
+  },
+  "export_counts": {
+    "aol_query_counts": 1216654,
+    "aol_top_100k_query_counts": 100000,
+    "orcas_uniform_query_counts": 1000
+  }
+}

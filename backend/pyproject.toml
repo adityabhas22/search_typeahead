@@ -1,0 +1,16 @@
+[project]
+name = "search-typeahead"
+version = "0.1.0"
+description = "Search typeahead system HLD assignment"
+readme = "analysis/README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.136.0",
+    "uvicorn[standard]>=0.34.0",
+    "pandas>=2.2.0",
+    "matplotlib>=3.9.0",
+    "seaborn>=0.13.0",
+    "jupyter>=1.1.0",
+    "ipykernel>=6.29.0",
+    "redis>=8.0.0",
+]

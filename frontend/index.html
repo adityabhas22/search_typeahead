@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Search Typeahead</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1>Search Typeahead</h1>
+
+      <section class="search">
+        <div class="search-row">
+          <div class="search-box">
+            <input
+              id="search-input"
+              type="text"
+              autocomplete="off"
+              placeholder="Start typing a search…"
+              aria-label="Search"
+            />
+            <ul id="suggestions" class="suggestions" role="listbox" hidden></ul>
+          </div>
+          <button id="search-button">Search</button>
+        </div>
+        <div id="status" class="status"></div>
+        <div id="search-result" class="result" hidden></div>
+      </section>
+
+      <section class="cache-panel">
+        <h2>Cache inspector</h2>
+        <div class="cache-row">
+          <input
+            id="cache-prefix"
+            type="text"
+            autocomplete="off"
+            placeholder="prefix, e.g. goo"
+            aria-label="Cache prefix"
+          />
+          <button id="cache-debug-button" class="secondary">/cache/debug</button>
+          <button id="cache-stats-button" class="secondary">/cache/stats</button>
+        </div>
+        <pre id="cache-output" class="cache-output">Responses appear here…</pre>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

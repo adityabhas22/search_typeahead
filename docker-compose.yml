@@ -1,0 +1,47 @@
+# Spins up N standalone Redis instances + the app. The app shards keys across
+# the Redis instances using its OWN consistent-hash ring (not Redis Cluster) --
+# the routing we implemented in backend/cache/consistent_hashing.py. Scale the
+# cluster by adding redis-N services and appending them to REDIS_NODES.
+
+x-redis: &redis
+  image: redis:7-alpine
+  command: redis-server --save "" --appendonly no
+  healthcheck:
+    test: ["CMD", "redis-cli", "ping"]
+    interval: 2s
+    timeout: 3s
+    retries: 10
+
+services:
+  redis-0:
+    <<: *redis
+  redis-1:
+    <<: *redis
+  redis-2:
+    <<: *redis
+
+  redis-recency:        # dedicated single instance for the trending "buzz" store
+    <<: *redis
+
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      CACHE_BACKEND: redis
+      REDIS_NODES: "redis-0:6379,redis-1:6379,redis-2:6379"
+      REDIS_RECENCY: "redis-recency:6379"
+      CACHE_TTL_SECONDS: "30"
+      WARM_ON_STARTUP: "false"        # set "true" to boot with a hot cache
+      WARM_TOP_N: "100000"
+      WARM_MAX_PREFIX_LENGTH: "6"
+      WARM_TTL_SECONDS: "600"
+    depends_on:
+      redis-0:
+        condition: service_healthy
+      redis-1:
+        condition: service_healthy
+      redis-2:
+        condition: service_healthy
+      redis-recency:
+        condition: service_healthy

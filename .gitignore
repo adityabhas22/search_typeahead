@@ -1,0 +1,18 @@
+# Python virtualenv and caches
+backend/.venv/
+**/__pycache__/
+*.pyc
+
+# SQLite database (rebuilt from the dataset via the ingest command)
+backend/db/*.sqlite3
+backend/db/*.sqlite3-wal
+backend/db/*.sqlite3-shm
+
+# Raw source datasets (the aggregated TSVs under analysis/processed are committed)
+backend/analysis/raw/
+
+# Generated report PDF
+REPORT.pdf
+
+# macOS
+.DS_Store
